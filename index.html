@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aqlli Maktab Portali — Dars Jadvali, Vazifa va Baholar</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: #e2e8f0;
+      --today-bg: #eef2ff;
+      --today-border: #6366f1;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --border: #263248;
+      --today-bg: rgba(99, 102, 241, 0.14);
+      --today-border: #818cf8;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 18px;
+      transition: background 0.25s, color 0.25s;
+      line-height: 1.45;
+    }
+
+    .app {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      padding: 18px 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 3px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, input, textarea, button {
+      font-family: inherit;
+    }
+
+    select, input[type="text"], input[type="time"], input[type="number"], textarea {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.18s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.22);
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    /* Live Banner & KPIs */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 950px) {
+      .top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .live-card {
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      color: #fff;
+      padding: 20px 22px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .live-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-live {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .countdown-box {
+      font-size: 1.15rem;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 6px 14px;
+      border-radius: 10px;
+    }
+
+    .live-main h2 {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .live-main p {
+      opacity: 0.9;
+      font-size: 0.92rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: block;
+    }
+
+    .stat-card strong {
+      font-size: 1.5rem;
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Tabs & Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Modal / Drawer Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .panel.open {
+      display: block;
+    }
+
+    .panel h3 {
+      margin-bottom: 14px;
+      font-size: 1.08rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+    }
+
+    /* Schedule Grid */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .schedule-grid.single-col {
+      grid-template-columns: 1fr;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .day-card.today {
+      background: var(--today-bg);
+      border: 2px solid var(--today-border);
+    }
+
+    .day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-head h2 {
+      font-size: 1.12rem;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .badge-now {
+      background: var(--success);
+      color: #fff;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    .lesson-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lesson-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      transition: transform 0.15s;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-1px);
+    }
+
+    .lesson-card.active-lesson {
+      border-color: var(--success);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+
+    .lesson-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lesson-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lesson-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-style: italic;
+      padding: 10px 0;
+    }
+
+    /* Homework & Grades Sections */
+    .section-view {
+      display: none;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .hw-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+
+    .hw-item.done .hw-text {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .hw-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .hw-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(79, 70, 229, 0.14);
+      color: var(--primary);
+    }
+
+    .grade-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .grade-chip {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin-right: 5px;
+      margin-bottom: 4px;
+    }
+
+    @media print {
+      .controls, .toolbar, .panel, .top-grid, .lesson-actions, .section-view:not(#view-schedule) {
+        display: none !important;
+      }
+      #view-schedule {
+        display: block !important;
+      }
+      body {
+        background: #fff;
+        color: #000;
+        padding: 0;
+      }
+      .day-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <h1>🎓 Aqlli Maktab Portali</h1>
+        <p id="dateDisplay">Sana yuklanmoqda...</p>
+      </div>
+
+      <div class="controls">
+        <select id="classSelect" title="Sinfni tanlash" onchange="switchClass(this.value)"></select>
+        <button class="btn-outline btn-sm" onclick="createNewClass()">+ Yangi sinf</button>
+        <button class="btn-primary" onclick="openLessonModal()">+ Dars qo‘shish</button>
+        <button class="btn-outline" onclick="toggleTheme()">🌓 Mavzu</button>
+        <button class="btn-outline" onclick="exportJSON()">⬇ Eksport</button>
+        <button class="btn-outline" onclick="document.getElementById('importFile').click()">⬆ Import</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+        <button class="btn-outline" onclick="window.print()">🖨 Chop etish</button>
+        <button class="btn-danger btn-sm" onclick="resetCurrentClass()">↺ Tiklash</button>
+      </div>
+    </header>
+
+    <!-- Live Bell & Stats -->
+    <section class="top-grid">
+      <div class="live-card">
+        <div class="live-top">
+          <span class="pill-live" id="liveBadge">JONLI HOLAT</span>
+          <div class="countdown-box" id="countdownTimer">00:00:00</div>
+        </div>
+        <div class="live-main">
+          <h2 id="liveTitle">Dars holati aniqlanmoqda...</h2>
+          <p id="liveSubtitle">Ma’lumotlar hisoblanmoqda</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>Haftalik darslar</span>
+          <strong id="statLessons">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Bajarilmagan vazifalar</span>
+          <strong id="statHw">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>O‘rtacha baho (GPA)</span>
+          <strong id="statGpa">—</strong>
+        </div>
+        <div class="stat-card">
+          <span>Faol sinf</span>
+          <strong id="statClass">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation & Filters -->
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="schedule" onclick="switchTab('schedule')">📅 Dars jadvali</button>
+        <button class="tab-btn" data-tab="homework" onclick="switchTab('homework')">📝 Uyga vazifalar</button>
+        <button class="tab-btn" data-tab="grades" onclick="switchTab('grades')">📊 Baholar</button>
+      </div>
+
+      <div class="filter-group" id="scheduleFilters">
+        <input type="text" id="searchInput" placeholder="🔍 Fan, ustoz yoki xona..." oninput="renderAll()" />
+        <select id="viewMode" onchange="renderAll()">
+          <option value="week">Haftalik ko‘rinish</option>
+          <option value="today">Faqat bugungi kun</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Add / Edit Lesson Panel -->
+    <section class="panel" id="lessonPanel">
+      <h3 id="lessonFormTitle">Yangi dars qo‘shish</h3>
+      <form onsubmit="saveLesson(event)">
+        <input type="hidden" id="editLessonId" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="lDay">Hafta kuni</label>
+            <select id="lDay" required>
+              <option value="1">Dushanba</option>
+              <option value="2">Seshanba</option>
+              <option value="3">Chorshanba</option>
+              <option value="4">Payshanba</option>
+              <option value="5">Juma</option>
+              <option value="6">Shanba</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lStart">Boshlanish vaqti</label>
+            <input type="time" id="lStart" value="08:00" required />
+          </div>
+          <div class="field">
+            <label for="lEnd">Tugash vaqti</label>
+            <input type="time" id="lEnd" value="08:45" required />
+          </div>
+          <div class="field">
+            <label for="lSubject">Fan nomi</label>
+            <input type="text" id="lSubject" placeholder="Masalan: Algebra" required />
+          </div>
+          <div class="field">
+            <label for="lTeacher">O‘qituvchi</label>
+            <input type="text" id="lTeacher" placeholder="Masalan: A. Karimov" />
+          </div>
+          <div class="field">
+            <label for="lRoom">Xona</label>
+            <input type="text" id="lRoom" placeholder="Masalan: 204-xona" />
+          </div>
+          <div class="field">
+            <label for="lColor">Rang belgisi</label>
+            <select id="lColor">
+              <option value="#4f46e5">Indigo (Ko‘k-binafsha)</option>
+              <option value="#10b981">Yashil</option>
+              <option value="#f59e0b">Sariq / Tillarang</option>
+              <option value="#ef4444">Qizil</option>
+              <option value="#06b6d4">Moviy (Cyan)</option>
+              <option value="#ec4899">Pushti</option>
+            </select>
+          </div>
+          <div class="field">
+            <button type="submit" class="btn-primary" style="width:100%">💾 Saqlash</button>
+          </div>
+        </div>
+        <div style="margin-top:10px; text-align:right;">
+          <button type="button" class="btn-outline btn-sm" onclick="closeLessonModal()">Bekor qilish</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- VIEW 1: SCHEDULE -->
+    <main id="view-schedule" class="section-view active">
+      <div class="schedule-grid" id="scheduleGrid"></div>
+    </main>
+
+    <!-- VIEW 2: HOMEWORK -->
+    <section id="view-homework" class="section-view">
+      <div class="card-box">
+        <h3>📝 Yangi uyga vazifa qo‘shish</h3>
+        <form onsubmit="addHomework(event)" class="form-grid" style="margin-top:12px;">
+          <div class="field">
+            <label for="hwSubject">Fan</label>
+            <input type="text" id="hwSubject" placeholder="Masalan: Fizika" required />
+          </div>
+          <div class="field">
+            <label for="hwDay">Qaysi kunga</label>
+            <select id="hwDay">
+              <option value="Dushanba">Dushanba</option>
+              <option value="Seshanba">Seshanba</option>
+              <option value="Chorshanba">Chorshanba</option>
+              <option value="Payshanba">Payshanba</option>
+              <option value="Juma">Juma</option>
+              <option value="Shanba">Shanba</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label for="hwDesc">Vazifa tavsifi</label>
+            <input type="text" id="hwDesc" placeholder="Masalan: 14-mavzu, 1-5 masalalar" required />
+          </div>
+          <div class="field">
+            <button type="submit" class="btn-primary" style="width:100%">+ Vazifa qo‘shish</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card-box">
+        <h3>Vazifalar ro‘yxati</h3>
+        <div id="homeworkList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: GRADES -->
+    <section id="view-grades" class="section-view">
+      <div class="card-box">
+        <h3>📊 Baho qo‘shish</h3>
+        <form onsubmit="addGrade(event)" class="form-grid" style="margin-top:12px;">
+          <div class="field">
+            <label for="gSubject">Fan nomi</label>
+            <input type="text" id="gSubject" placeholder="Masalan: Matematika" required />
+          </div>
+          <div class="field">
+            <label for="gScore">Baho (1 - 5)</label>
+            <input type="number" id="gScore" min="1" max="5" step="1" value="5" required />
+          </div>
+          <div class="field">
+            <label for="gNote">Izoh (BSB / CHSB / Kundalik)</label>
+            <input type="text" id="gNote" placeholder="Masalan: BSB-1" />
+          </div>
+          <div class="field">
+            <button type="submit" class="btn-primary" style="width:100%">+ Baho saqlash</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card-box">
+        <h3>Fanlar kesimida baholar</h3>
+        <div class="grade-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fan</th>
+                <th>Baholar</th>
+                <th>O‘rtacha</th>
+                <th>Amal</th>
+              </tr>
+            </thead>
+            <tbody id="gradesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DAYS = [
+      { id: 1, name: "Dushanba" },
+      { id: 2, name: "Seshanba" },
+      { id: 3, name: "Chorshanba" },
+      { id: 4, name: "Payshanba" },
+      { id: 5, name: "Juma" },
+      { id: 6, name: "Shanba" }
+    ];
+
+    function makeDefaultClassData() {
+      return {
+        lessons: [
+          { id: 1, day: 1, start: "08:00", end: "08:45", subject: "Ona tili", teacher: "N. Sobirova", room: "102-xona", color: "#4f46e5" },
+          { id: 2, day: 1, start: "08:55", end: "09:40", subject: "Matematika", teacher: "B. Tursunov", room: "204-xona", color: "#10b981" },
+          { id: 3, day: 1, start: "09:50", end: "10:35", subject: "Ingliz tili", teacher: "D. Qodirova", room: "108-xona", color: "#f59e0b" },
+          { id: 4, day: 2, start: "08:00", end: "08:45", subject: "Fizika", teacher: "R. Jo‘rayev", room: "301-xona", color: "#06b6d4" },
+          { id: 5, day: 2, start: "08:55", end: "09:40", subject: "Tarix", teacher: "M. Rasulova", room: "205-xona", color: "#ec4899" },
+          { id: 6, day: 3, start: "08:00", end: "08:45", subject: "Informatika", teacher: "S. Alimov", room: "IT-1", color: "#4f46e5" },
+          { id: 7, day: 3, start: "08:55", end: "09:40", subject: "Geografiya", teacher: "Z. Nazarova", room: "210-xona", color: "#10b981" },
+          { id: 8, day: 4, start: "08:00", end: "08:45", subject: "Adabiyot", teacher: "N. Sobirova", room: "102-xona", color: "#f59e0b" },
+          { id: 9, day: 5, start: "08:00", end: "08:45", subject: "Biologiya", teacher: "G. Karimova", room: "304-xona", color: "#10b981" },
+          { id: 10, day: 6, start: "08:00", end: "08:45", subject: "Jismoniy tarbiya", teacher: "U. Xolmatov", room: "Sport zal", color: "#ef4444" }
+        ],
+        homework: [
+          { id: 1, subject: "Matematika", day: "Dushanba", desc: "№120–№128 misollarni ishlash", done: false },
+          { id: 2, subject: "Ingliz tili", day: "Seshanba", desc: "Unit 4 yangi so‘zlarni yodlash", done: true }
+        ],
+        grades: [
+          { id: 1, subject: "Matematika", score: 5, note: "Kundalik" },
+          { id: 2, subject: "Matematika", score: 4, note: "BSB-1" },
+          { id: 3, subject: "Ingliz tili", score: 5, note: "Og‘zaki" }
+        ]
+      };
+    }
+
+    const STORAGE_KEY = "aqlli_maktab_portali_v1";
+
+    let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      currentClass: "9-A sinf",
+      classes: {
+        "9-A sinf": makeDefaultClassData(),
+        "7-B sinf": makeDefaultClassData()
+      }
+    };
+
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    function getCurrentData() {
+      if (!db.classes[db.currentClass]) {
+        db.classes[db.currentClass] = makeDefaultClassData();
+      }
+      return db.classes[db.currentClass];
+    }
+
+    function renderClassSelector() {
+      const sel = document.getElementById("classSelect");
+      sel.innerHTML = "";
+      Object.keys(db.classes).forEach(cls => {
+        const opt = document.createElement("option");
+        opt.value = cls;
+        opt.textContent = cls;
+        if (cls === db.currentClass) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function switchClass(clsName) {
+      db.currentClass = clsName;
+      saveDB();
+      renderAll();
+    }
+
+    function createNewClass() {
+      const name = prompt("Yangi sinf nomini kiriting (masalan: 10-A sinf):");
+      if (!name || !name.trim()) return;
+      const clean = name.trim();
+      if (db.classes[clean]) {
+        alert("Bu nomdagi sinf allaqachon mavjud!");
+        return;
+      }
+      db.classes[clean] = makeDefaultClassData();
+      db.currentClass = clean;
+      saveDB();
+      renderClassSelector();
+      renderAll();
+    }
+
+    function resetCurrentClass() {
+      if (!confirm(`"${db.currentClass}" ma’lumotlarini boshlang‘ich holatga qaytarmoqchimisiz?`)) return;
+      db.classes[db.currentClass] = makeDefaultClassData();
+      saveDB();
+      renderAll();
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".section-view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + tabName).classList.add("active");
+      document.getElementById("scheduleFilters").style.display = tabName === "schedule" ? "flex" : "none";
+    }
+
+    function openLessonModal(lesson = null) {
+      const panel = document.getElementById("lessonPanel");
+      panel.classList.add("open");
+      if (lesson) {
+        document.getElementById("lessonFormTitle").textContent = "Darsni tahrirlash";
+        document.getElementById("editLessonId").value = lesson.id;
+        document.getElementById("lDay").value = lesson.day;
+        document.getElementById("lStart").value = lesson.start;
+        document.getElementById("lEnd").value = lesson.end;
+        document.getElementById("lSubject").value = lesson.subject;
+        document.getElementById("lTeacher").value = lesson.teacher || "";
+        document.getElementById("lRoom").value = lesson.room || "";
+        document.getElementById("lColor").value = lesson.color || "#4f46e5";
+      } else {
+        document.getElementById("lessonFormTitle").textContent = "Yangi dars qo‘shish";
+        document.getElementById("editLessonId").value = "";
+        document.getElementById("lSubject").value = "";
+        document.getElementById("lTeacher").value = "";
+        document.getElementById("lRoom").value = "";
+      }
+    }
+
+    function closeLessonModal() {
+      document.getElementById("lessonPanel").classList.remove("open");
+      document.getElementById("editLessonId").value = "";
+    }
+
+    function saveLesson(e) {
+      e.preventDefault();
+      const data = getCurrentData();
+      const editId = document.getElementById("editLessonId").value;
+      const item = {
+        id: editId ? Number(editId) : Date.now(),
+        day: Number(document.getElementById("lDay").value),
+        start: document.getElementById("lStart").value,
+        end: document.getElementById("lEnd").value,
+        subject: document.getElementById("lSubject").value.trim(),
+        teacher: document.getElementById("lTeacher").value.trim(),
+        room: document.getElementById("lRoom").value.trim(),
+        color: document.getElementById("lColor").value
+      };
+
+      if (editId) {
+        data.lessons = data.lessons.map(l => l.id === Number(editId) ? item : l);
+      } else {
+        data.lessons.push(item);
+      }
+
+      saveDB();
+      closeLessonModal();
+      renderAll();
+    }
+
+    function deleteLesson(id) {
+      const data = getCurrentData();
+      data.lessons = data.lessons.filter(l => l.id !== id);
+      saveDB();
+      renderAll();
+    }
+
+    function editLessonById(id) {
+      const data = getCurrentData();
+      const found = data.lessons.find(l => l.id === id);
+      if (found) openLessonModal(found);
+    }
+
+    function addHomework(e) {
+      e.preventDefault();
+      const data = getCurrentData();
+      data.homework.unshift({
+        id: Date.now(),
+        subject: document.getElementById("hwSubject").value.trim(),
+        day: document.getElementById("hwDay").value,
+        desc: document.getElementById("hwDesc").value.trim(),
+        done: false
+      });
+      saveDB();
+      e.target.reset();
+      renderAll();
+    }
+
+    function toggleHomework(id) {
+      const data = getCurrentData();
+      const hw = data.homework.find(h => h.id === id);
+      if (hw) hw.done = !hw.done;
+      saveDB();
+      renderAll();
+    }
+
+    function deleteHomework(id) {
+      const data = getCurrentData();
+      data.homework = data.homework.filter(h => h.id !== id);
+      saveDB();
+      renderAll();
+    }
+
+    function addGrade(e) {
+      e.preventDefault();
+      const data = getCurrentData();
+      data.grades.push({
+        id: Date.now(),
+        subject: document.getElementById("gSubject").value.trim(),
+        score: Number(document.getElementById("gScore").value),
+        note: document.getElementById("gNote").value.trim()
+      });
+      saveDB();
+      e.target.reset();
+      renderAll();
+    }
+
+    function deleteGrade(id) {
+      const data = getCurrentData();
+      data.grades = data.grades.filter(g => g.id !== id);
+      saveDB();
+      renderAll();
+    }
+
+    function timeToMinutes(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function updateLiveStatus() {
+      const now = new Date();
+      const dayIdx = now.getDay(); // 1..6 Mon..Sat
+      const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      const data = getCurrentData();
+
+      const todayLessons = data.lessons
+        .filter(l => l.day === dayIdx)
+        .sort((a, b) => a.start.localeCompare(b.start));
+
+      let activeLesson = null;
+      let nextLesson = null;
+
+      for (const l of todayLessons) {
+        const sSec = timeToMinutes(l.start) * 60;
+        const eSec = timeToMinutes(l.end) * 60;
+        if (nowSec >= sSec && nowSec < eSec) {
+          activeLesson = l;
+          break;
+        }
+        if (nowSec < sSec && !nextLesson) {
+          nextLesson = l;
+        }
+      }
+
+      const titleEl = document.getElementById("liveTitle");
+      const subEl = document.getElementById("liveSubtitle");
+      const timerEl = document.getElementById("countdownTimer");
+      const badgeEl = document.getElementById("liveBadge");
+
+      if (activeLesson) {
+        const endSec = timeToMinutes(activeLesson.end) * 60;
+        const rem = Math.max(0, endSec - nowSec);
+        badgeEl.textContent = "DARS KETMOQDA";
+        titleEl.textContent = `${activeLesson.subject} (${activeLesson.start} - ${activeLesson.end})`;
+        subEl.textContent = `${activeLesson.room || "Xona ko‘rsatilmagan"} • ${activeLesson.teacher || "O‘qituvchi ko‘rsatilmagan"}`;
+        timerEl.textContent = "Tugashiga: " + formatSeconds(rem);
+      } else if (nextLesson) {
+        const startSec = timeToMinutes(nextLesson.start) * 60;
+        const rem = Math.max(0, startSec - nowSec);
+        badgeEl.textContent = "KEYINGI DARS";
+        titleEl.textContent = `${nextLesson.subject} (${nextLesson.start} da boshlanadi)`;
+        subEl.textContent = `${nextLesson.room || "Xona kutilmoqda"} • ${nextLesson.teacher || ""}`;
+        timerEl.textContent = "Boshlanishiga: " + formatSeconds(rem);
+      } else {
+        badgeEl.textContent = "DARS YAKUNLANGAN";
+        titleEl.textContent = dayIdx === 0 ? "Bugun yakshanba — dam olish kuni" : "Bugungi darslar tugagan yoki kiritilmagan";
+        subEl.textContent = "Yangi dars qo‘shish yoki ertangi kunga tayyorgarlik ko‘rish mumkin";
+        timerEl.textContent = "--:--:--";
+      }
+
+      renderSchedule(activeLesson ? activeLesson.id : null);
+    }
+
+    function formatSeconds(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function renderSchedule(activeLessonId = null) {
+      const data = getCurrentData();
+      const grid = document.getElementById("scheduleGrid");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const mode = document.getElementById("viewMode").value;
+      const todayIdx = new Date().getDay();
+
+      grid.classList.toggle("single-col", mode === "today");
+      grid.innerHTML = "";
+
+      const daysToShow = mode === "today"
+        ? DAYS.filter(d => d.id === (todayIdx === 0 ? 1 : todayIdx))
+        : DAYS;
+
+      daysToShow.forEach(d => {
+        const isToday = d.id === todayIdx;
+        const lessons = data.lessons
+          .filter(l => l.day === d.id)
+          .filter(l => {
+            if (!query) return true;
+            return (
+              l.subject.toLowerCase().includes(query) ||
+              (l.teacher || "").toLowerCase().includes(query) ||
+              (l.room || "").toLowerCase().includes(query)
+            );
+          })
+          .sort((a, b) => a.start.localeCompare(b.start));
+
+        const card = document.createElement("div");
+        card.className = "day-card" + (isToday ? " today" : "");
+
+        const htmlItems = lessons.length
+          ? lessons.map(l => {
+              const isAct = isToday && l.id === activeLessonId;
+              return `
+                <li class="lesson-card ${isAct ? "active-lesson" : ""}" style="border-left-color:${l.color || "#4f46e5"}">
+                  <div>
+                    <div class="lesson-title">
+                      <span>${l.subject}</span>
+                      ${isAct ? '<span class="badge badge-now">Hozir</span>' : ""}
+                    </div>
+                    <div class="lesson-meta">
+                      <span>🕒 ${l.start} - ${l.end}</span>
+                      ${l.room ? `<span>📍 ${l.room}</span>` : ""}
+                      ${l.teacher ? `<span>👨‍🏫 ${l.teacher}</span>` : ""}
+                    </div>
+                  </div>
+                  <div class="lesson-actions">
+                    <button class="btn-outline btn-sm" title="Tahrirlash" onclick="editLessonById(${l.id})">✎</button>
+                    <button class="btn-danger btn-sm" title="O‘chirish" onclick="deleteLesson(${l.id})">✕</button>
+                  </div>
+                </li>
+              `;
+            }).join("")
+          : `<p class="empty-msg">Bu kunga mos dars topilmadi</p>`;
+
+        card.innerHTML = `
+          <div class="day-head">
+            <h2>${d.name}</h2>
+            ${isToday ? '<span class="badge">Bugun</span>' : `<span style="color:var(--muted);font-size:0.82rem">${lessons.length} ta dars</span>`}
+          </div>
+          <ul class="lesson-list">${htmlItems}</ul>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderHomework() {
+      const data = getCurrentData();
+      const wrap = document.getElementById("homeworkList");
+      if (!data.homework.length) {
+        wrap.innerHTML = `<p class="empty-msg">Hozircha uyga vazifalar yo‘q.</p>`;
+        return;
+      }
+      wrap.innerHTML = data.homework.map(h => `
+        <div class="hw-item ${h.done ? "done" : ""}">
+          <div class="hw-left">
+            <input type="checkbox" ${h.done ? "checked" : ""} onchange="toggleHomework(${h.id})" style="width:18px;height:18px;margin-top:2px;cursor:pointer;" />
+            <div class="hw-text">
+              <div><span class="hw-tag">${h.subject}</span> • <small style="color:var(--muted)">${h.day}</small></div>
+              <div style="margin-top:4px;font-weight:500;">${h.desc}</div>
+            </div>
+          </div>
+          <button class="btn-danger btn-sm" onclick="deleteHomework(${h.id})">O‘chirish</button>
+        </div>
+      `).join("");
+    }
+
+    function renderGrades() {
+      const data = getCurrentData();
+      const tbody = document.getElementById("gradesBody");
+      const grouped = {};
+
+      data.grades.forEach(g => {
+        if (!grouped[g.subject]) grouped[g.subject] = [];
+        grouped[g.subject].push(g);
+      });
+
+      const subjects = Object.keys(grouped);
+      if (!subjects.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-msg">Hali baholar kiritilmagan.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = subjects.map(subj => {
+        const list = grouped[subj];
+        const avg = (list.reduce((s, x) => s + x.score, 0) / list.length).toFixed(2);
+        const chips = list.map(x => `
+          <span class="grade-chip" title="${x.note || ""}">
+            ${x.score}${x.note ? ` <small style="color:var(--muted)">(${x.note})</small>` : ""}
+            <a href="javascript:void(0)" onclick="deleteGrade(${x.id})" style="color:var(--danger);text-decoration:none;margin-left:4px;">×</a>
+          </span>
+        `).join("");
+
+        return `
+          <tr>
+            <td><strong>${subj}</strong></td>
+            <td>${chips}</td>
+            <td><strong>${avg}</strong></td>
+            <td><span style="color:var(--muted);font-size:0.82rem">${list.length} ta baho</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderStats() {
+      const data = getCurrentData();
+      document.getElementById("statLessons").textContent = data.lessons.length;
+      document.getElementById("statHw").textContent = data.homework.filter(h => !h.done).length;
+      document.getElementById("statClass").textContent = db.currentClass;
+
+      if (data.grades.length) {
+        const gpa = (data.grades.reduce((s, g) => s + g.score, 0) / data.grades.length).toFixed(2);
+        document.getElementById("statGpa").textContent = gpa;
+      } else {
+        document.getElementById("statGpa").textContent = "—";
+      }
+    }
+
+    function renderAll() {
+      renderStats();
+      updateLiveStatus();
+      renderHomework();
+      renderGrades();
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("aqlli_maktab_theme", document.body.classList.contains("dark") ? "dark" : "light");
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `maktab-portali-${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && parsed.classes) {
+            db = parsed;
+            saveDB();
+            renderClassSelector();
+            renderAll();
+            alert("Ma’lumotlar muvaffaqiyatli yuklandi!");
+          } else {
+            alert("Noto‘g‘ri JSON fayl!");
+          }
+        } catch {
+          alert("Faylni o‘qishda xatolik!");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Init
+    if (localStorage.getItem("aqlli_maktab_theme") === "dark") {
+      document.body.classList.add("dark");
+    }
+
+    const opts = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+    document.getElementById("dateDisplay").textContent = "Bugun: " + new Date().toLocaleDateString("uz-UZ", opts);
+
+    renderClassSelector();
+    renderAll();
+    setInterval(updateLiveStatus, 1000);
+  </script>
+</body>
+</html>
